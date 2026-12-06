@@ -98,6 +98,10 @@
 #elif defined(__vita__)
 #  define PHYSFS_PLATFORM_VITA 1
 #  define PHYSFS_NO_CDROM_SUPPORT 1
+#elif defined(__wasi__)
+#  define PHYSFS_NO_CDROM_SUPPORT 1
+#  define PHYSFS_PLATFORM_UNIX 1
+#  define PHYSFS_PLATFORM_POSIX 1
 #else
 #  error Unknown platform.
 #endif

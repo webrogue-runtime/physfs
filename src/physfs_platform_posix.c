@@ -15,7 +15,9 @@
 #include <ctype.h>
 #include <sys/types.h>
 #include <sys/stat.h>
+#ifndef __wasi__
 #include <pwd.h>
+#endif
 #include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
@@ -62,6 +64,7 @@ static inline PHYSFS_ErrorCode errcodeFromErrno(void)
 
 
 #ifndef PHYSFS_PLATFORM_DOS
+#ifndef __wasi__
 static char *getUserDirByUID(void)
 {
     uid_t uid = getuid();
@@ -87,6 +90,7 @@ static char *getUserDirByUID(void)
     
     return retval;
 } /* getUserDirByUID */
+#endif
 
 
 char *__PHYSFS_platformCalcUserDir(void)
@@ -115,8 +119,10 @@ char *__PHYSFS_platformCalcUserDir(void)
         } /* if */
     } /* if */
 
+#ifndef __wasi__
     if (retval == NULL)
         retval = getUserDirByUID();
+#endif
 
     return retval;
 } /* __PHYSFS_platformCalcUserDir */

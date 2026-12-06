@@ -15,7 +15,9 @@
 #include <unistd.h>
 #include <stdlib.h>
 #include <sys/types.h>
+#ifndef __wasi__
 #include <pwd.h>
+#endif
 #include <sys/stat.h>
 #include <sys/param.h>
 #include <dirent.h>
@@ -267,6 +269,7 @@ char *__PHYSFS_platformCalcBaseDir(const char *argv0)
      *  the current process from a symlink in there.
      */
 
+#ifndef __wasi__
     if (!retval && (access("/proc", F_OK) == 0))
     {
         retval = readSymLink("/proc/self/exe");
@@ -283,6 +286,7 @@ char *__PHYSFS_platformCalcBaseDir(const char *argv0)
                 retval = readSymLink(path);
         } /* if */
     } /* if */
+#endif
 
     #if defined(PHYSFS_PLATFORM_SOLARIS)
     if (!retval)  /* try getexecname() if /proc didn't pan out. This may not be an absolute path! */
